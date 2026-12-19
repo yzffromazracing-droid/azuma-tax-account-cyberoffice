@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AZUMA Tax Accountant Office</title>
-<meta name="claude:search" content="税理士個人の情報発信サイト。紺と金の配色に明朝体の見出しで、帳簿の罫線とノートパソコンの絵に、スーツ姿の似顔絵イラストを添えた一枚のページ。所得税・法人税・消費税・相続税の区分辞書へのリンク、税目のタブで切り替えて読む税の豆知識（Facebook投稿）の欄、発信している内容、ご意見の送り先を載せています。">
+<meta name="claude:search" content="税理士個人の情報発信サイト。紺と金の配色に明朝体の見出しで、帳簿の罫線とノートパソコンの絵に、スーツ姿の似顔絵イラストを添えた一枚のページ。所得税・法人税・消費税・相続税の区分辞書へのリンク、税目のタブで切り替えて読む税の豆知識（Facebook投稿）の欄、発信している内容、日付と対象の辞書を並べた更新履歴、ご意見の送り先を載せています。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
@@ -116,6 +116,15 @@
   </div>
 </section>
 
+<section class="band flow" id="updates">
+  <div class="in">
+    <h2>更新履歴</h2>
+    <p class="lead">このホームページと、4つの税の辞書の主な更新です。</p>
+    <ol class="upd" id="upd"><li class="empty">更新履歴を読み込んでいます…</li></ol>
+    <button class="upd-more" id="updMore" type="button" hidden>すべての更新を見る</button>
+  </div>
+</section>
+
 <section class="band office" id="contact">
   <div class="in">
     <div>
@@ -223,6 +232,17 @@
     T.ORDER.forEach(k => { const n = list.filter(p => p.tax === k).length; document.getElementById('tab-' + k).insertAdjacentHTML('beforeend', `<small>${n}件</small>`); });
     show(list.length ? list[0].tax : T.ORDER[0]);
   }).catch(() => { box.innerHTML = '<p class="empty">豆知識を読み込めませんでした。時間をおいて開き直してください。</p>'; });
+
+  // 更新履歴（data/updates.json。新しいものを上に書き足す）
+  const SHOW = 8, upd = document.getElementById('upd'), more = document.getElementById('updMore');
+  const tagName = k => k === 'home' ? 'ホームページ' : (T.TAXES[k] ? T.TAXES[k].dict : '');
+  fetch('data/updates.json', { cache: 'no-cache' }).then(r => r.json()).then(list => {
+    const rows = (Array.isArray(list) ? list : []).filter(u => u && u.date && u.text)
+      .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    upd.innerHTML = rows.map((u, i) => `<li${i >= SHOW ? ' hidden' : ''}><time datetime="${T.esc(u.date)}">${T.dateLabel(u.date)}</time><div><p class="tags">${(u.tags || []).filter(tagName).map(k => `<span class="badge b-${T.esc(k)}">${tagName(k)}</span>`).join('')}</p><p>${T.esc(u.text)}</p></div></li>`).join('');
+    if (rows.length > SHOW) more.hidden = false;
+  }).catch(() => { upd.innerHTML = '<li class="empty">更新履歴を読み込めませんでした。</li>'; });
+  more.addEventListener('click', () => { upd.querySelectorAll('li[hidden]').forEach(li => li.hidden = false); more.hidden = true; });
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
