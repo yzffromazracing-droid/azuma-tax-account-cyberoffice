@@ -1,1 +1,7 @@
-# azuma-tax-account-cyberoffice
+# AZUMA Tax Accountant Office
+
+税理士 AZUMA の個人の情報発信サイト（`index.html` の1ファイル。ビルド不要）。税の辞書へのリンク、発信している内容、ご意見の送り先を載せる。
+
+個別の税務相談や業務のご依頼は受け付けない、と明記している（所属税理士としての立場に配慮）。ご意見フォームは送信先につないでおらず、入力内容を文面にしてコピーできるだけ。
+
+GitHub Pages で公開するときは、Settings → Pages で公開元のブランチとルート（/）を選ぶ。
