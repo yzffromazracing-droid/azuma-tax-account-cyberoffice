@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AZUMA Tax Accountant Office</title>
-<meta name="claude:search" content="税理士個人の情報発信サイト。紺と金の配色に明朝体の見出しで、帳簿の罫線とノートパソコンの絵を大きく置いた一枚のページ。所得税・法人税・消費税・相続税の区分辞書へのリンク、発信している内容、ご意見の送り先を載せています。">
+<meta name="claude:search" content="税理士個人の情報発信サイト。紺と金の配色に明朝体の見出しで、帳簿の罫線とノートパソコンの絵を大きく置いた一枚のページ。所得税・法人税・消費税・相続税の区分辞書へのリンク、発信している内容、スーツ姿の似顔絵イラストとご意見の送り先を載せています。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
@@ -81,6 +81,10 @@ nav a:hover{background:#26344a;color:var(--gold2)}
 @media(max-width:760px){.office .in{grid-template-columns:minmax(0,1fr)}}
 .office h2{color:var(--paper)}
 .office .lead{color:#c9cfd8}
+.me{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:20px;align-items:end}
+.me h2{font-size:clamp(26px,3vw,36px)}
+.me img{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+@media(max-width:420px){.me{grid-template-columns:minmax(0,1fr) minmax(0,130px)}}
 dl{margin:0;display:grid;grid-template-columns:7em minmax(0,1fr)}
 dt,dd{padding:14px 0;border-bottom:1px solid #33425a;margin:0}
 dt{color:var(--gold2);font-weight:500}
@@ -205,8 +209,13 @@ footer .band{padding-block:28px}
 <section class="band office" id="contact">
   <div class="in">
     <div>
-      <h2>このサイトについて</h2>
-      <p class="lead">税理士 AZUMA が、個人として情報を発信しているサイトです。</p>
+      <div class="me">
+        <div>
+          <h2>このサイトについて</h2>
+          <p class="lead">税理士 AZUMA が、個人として情報を発信しているサイトです。</p>
+        </div>
+        <img src="azuma.webp" width="560" height="951" alt="AZUMA の似顔絵。紺のスーツ姿で、片手に電卓、もう片手に鞄を持っている">
+      </div>
       <dl style="margin-top:26px">
         <dt>名前</dt><dd>AZUMA</dd>
         <dt>資格</dt><dd>税理士</dd>
