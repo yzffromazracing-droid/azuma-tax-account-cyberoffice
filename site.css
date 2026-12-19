@@ -132,3 +132,17 @@ footer .band{padding-block:28px}
 .recent b{font-weight:500;font-size:15px}
 .empty{color:var(--sub);padding:24px 0}
 .allbtn{margin-top:26px}
+
+/* 更新履歴 */
+.upd{list-style:none;margin:32px 0 0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.upd li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:6px 20px;padding:18px clamp(18px,3vw,28px);border-top:1px solid var(--line)}
+.upd li:first-child{border-top:0}
+.upd li[hidden]{display:none}
+.upd time{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-weight:700;color:var(--acc);padding-top:2px}
+.upd .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.upd .tags:empty{display:none}
+.upd li.empty{display:block;color:var(--sub)}
+@media(max-width:600px){.upd li{grid-template-columns:minmax(0,1fr)}}
+.b-home{background:#b8975a;color:#1c2738}
+.upd-more{margin-top:16px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--gold);background:none;color:var(--acc);font:inherit;font-size:15px;cursor:pointer}
+.upd-more[hidden]{display:none}
