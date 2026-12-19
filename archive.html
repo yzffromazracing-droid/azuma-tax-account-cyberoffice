@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>税の豆知識アーカイブ</title>
+<meta name="claude:search" content="Facebookに毎日投稿している税の豆知識の一覧ページ。消費税・所得税・法人税・相続税のボタンで絞り込み、キーワードで検索でき、新しい順に並ぶ。紺と金の配色に明朝体の見出しで、各投稿に日付と税目、辞書へのリンクが付く。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+.ahead{background:var(--navy);color:var(--paper)}
+.ahead h1{font-size:clamp(30px,4.4vw,46px);letter-spacing:.04em;color:var(--paper)}
+.ahead .rule{width:72px;height:2px;background:var(--gold);margin:16px 0}
+.ahead p{color:#c9cfd8;max-width:40em}
+.tools{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.tools .tabs{margin-top:0}
+.search{flex:1 1 260px;max-width:420px}
+.search input{width:100%;font:inherit;font-size:16px;min-height:48px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.search input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.count{margin-top:18px;color:var(--sub);font-size:15px}
+.list{display:grid;gap:20px;margin-top:14px}
+.list .tip{scroll-margin-top:84px}
+.list .tip.hit{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="in">
+    <a class="logo" href="./"><b>AZUMA</b><span>Tax Accountant Office</span></a>
+    <nav aria-label="サイト内">
+      <a href="./#tools">税の辞書</a>
+      <a href="./#tips">豆知識</a>
+      <a href="./#contact">ご意見</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="band ahead">
+  <div class="in">
+    <h1>税の豆知識アーカイブ</h1>
+    <div class="rule"></div>
+    <p>Facebookに毎日投稿している税の豆知識を、新しい順にまとめています。税目で絞り込んだり、言葉で探したりできます。</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <div class="tools">
+      <div class="tabs" role="tablist" aria-label="税目" id="tabs"></div>
+      <label class="search"><span class="sr" style="position:absolute;left:-9999px">キーワードで探す</span><input id="q" type="search" placeholder="キーワードで探す（例：医療費、インボイス）" autocomplete="off"></label>
+    </div>
+    <p class="count" id="count" aria-live="polite">豆知識を読み込んでいます…</p>
+    <div class="list" id="list"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="band"><div class="in">
+    <span>© AZUMA Tax Accountant Office</span>
+    <span>このサイトの情報は一般的な内容です。個別のご判断は国税庁の資料や税理士にご確認ください。このサイトでは、個別の税務相談や業務のご依頼は受け付けていません。</span>
+  </div></div>
+</footer>
+
+<script src="tips.js"></script>
+<script>
+{
+  const T = window.TIPS, tabs = document.getElementById('tabs'), list = document.getElementById('list'),
+    q = document.getElementById('q'), count = document.getElementById('count');
+  let posts = [], tax = 'all';
+
+  // ひらがな・カタカナ、全角・半角、大文字・小文字の違いを無視して比べる
+  const norm = s => String(s || '').normalize('NFKC').toLowerCase().replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+
+  const shown = () => {
+    const words = norm(q.value).split(/\s+/).filter(Boolean);
+    return posts.filter(p => (tax === 'all' || p.tax === tax) &&
+      words.every(w => norm(p.title + '\n' + p.body + '\n' + T.TAXES[p.tax].name).includes(w)));
+  };
+
+  const draw = () => {
+    tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tax === tax)));
+    const rows = shown();
+    const name = tax === 'all' ? 'すべての税目' : T.TAXES[tax].name;
+    count.textContent = posts.length ? `${name}：${rows.length}件${q.value.trim() ? '（「' + q.value.trim() + '」で検索）' : ''}` : 'まだ豆知識は載っていません。';
+    list.innerHTML = rows.length ? rows.map(p => T.card(p, true)).join('') : (posts.length ? '<p class="empty">当てはまる豆知識はありません。言葉を変えて探してください。</p>' : '');
+    T.wireFolds(list);
+  };
+
+  const fromHash = () => {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (T.TAXES[h]) { tax = h; return null; }
+    if (/^[a-z]+-\d{4}-\d{2}-\d{2}$/.test(h)) { tax = 'all'; return h; }
+    tax = 'all'; return null;
+  };
+
+  const goTo = id => {
+    const el = id && document.getElementById(id);
+    if (!el) return;
+    const body = el.querySelector('.body.fold'), btn = el.querySelector('.more');
+    if (body && btn) btn.click();
+    list.querySelectorAll('.hit').forEach(x => x.classList.remove('hit'));
+    el.classList.add('hit');
+    el.scrollIntoView({ block: 'start' });
+  };
+
+  tabs.innerHTML = ['all', ...T.ORDER].map(k => `<button type="button" role="tab" data-tax="${k}" aria-selected="false">${k === 'all' ? 'すべて' : T.TAXES[k].name}<small id="n-${k}"></small></button>`).join('');
+  tabs.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    tax = b.dataset.tax;
+    history.replaceState(null, '', tax === 'all' ? location.pathname : '#' + tax);
+    draw();
+  });
+  q.addEventListener('input', draw);
+  addEventListener('hashchange', () => { const id = fromHash(); draw(); goTo(id); });
+
+  // ページを Markdown で書き出すときは、絞り込みに関係なく全件を渡す
+  addEventListener('claude:export', e => e.detail.setRows('#list', posts.map(p => ({
+    日付: p.date, 税目: T.TAXES[p.tax].name, 見出し: p.title, 本文: p.body, 辞書: T.TAXES[p.tax].url, Facebook: T.fbUrl(p.post_id)
+  }))));
+
+  T.load().then(rows => {
+    posts = rows;
+    ['all', ...T.ORDER].forEach(k => { document.getElementById('n-' + k).textContent = `${k === 'all' ? rows.length : rows.filter(p => p.tax === k).length}件`; });
+    const id = fromHash(); draw(); goTo(id);
+  }).catch(() => { count.textContent = '豆知識を読み込めませんでした。時間をおいて開き直してください。'; });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

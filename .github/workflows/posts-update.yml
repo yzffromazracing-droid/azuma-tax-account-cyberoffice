@@ -1,0 +1,50 @@
+name: 税の豆知識の更新
+
+# 4つの辞書のリポジトリに保存された Facebook 投稿を集めて data/posts.json を作り直し、変わっていれば main に残す。
+# ホームページの「税の豆知識」欄とアーカイブ（archive.html）がこれを読む。
+# 4つとも公開リポジトリなので、読むのに鍵やトークンは要らない。
+# 投稿の時刻（消費税 8:47・所得税 10:57・法人税 13:47・相続税 15:47、日本時間）のあとに動かす。
+on:
+  schedule:
+    - cron: "23 0 * * *"  # 9:23
+    - cron: "33 2 * * *"  # 11:33
+    - cron: "23 5 * * *"  # 14:23
+    - cron: "33 7 * * *"  # 16:33
+    - cron: "13 11 * * *" # 20:13（遅れた投稿の拾い直し）
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: posts-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 4つの辞書の投稿を取ってくる
+        run: |
+          for r in income-tax-dictionary consumption-tax-dictionary corporate-income-tax inheritance-tax; do
+            git clone -q --depth 1 --filter=blob:none --sparse "https://github.com/yzffromazracing-droid/$r.git" "$RUNNER_TEMP/$r"
+            git -C "$RUNNER_TEMP/$r" sparse-checkout set posts
+          done
+      - name: data/posts.json を作り直す
+        run: |
+          python3 scripts/build_posts.py "$RUNNER_TEMP/income-tax-dictionary" "$RUNNER_TEMP/consumption-tax-dictionary" \
+            "$RUNNER_TEMP/corporate-income-tax" "$RUNNER_TEMP/inheritance-tax"
+      - name: 変わっていれば main に残す
+        run: |
+          git add data/posts.json
+          git diff --cached --quiet && { echo "新しい投稿はありません"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "税の豆知識を更新"
+          for i in 1 2 3; do
+            git push -q origin HEAD:main && { echo "更新しました"; exit 0; }
+            sleep 5; git pull -q --rebase origin main || true
+          done
+          exit 1
