@@ -20,6 +20,7 @@
     <nav aria-label="ページ内">
       <a href="#tools">税の辞書</a>
       <a href="#tips">豆知識</a>
+      <a href="#kaisei">税制改正</a>
       <a href="#works">発信</a>
       <a href="#contact">ご意見</a>
     </nav>
@@ -111,7 +112,21 @@
   </div>
 </section>
 
-<section class="band" id="works">
+<section class="band" id="kaisei">
+  <div class="in">
+    <h2>税制改正解説</h2>
+    <p class="lead" id="kLead">税制改正の内容を、税目ごとに、改正前と改正後、適用時期の一覧でまとめています。</p>
+    <div class="dict kdict">
+      <a href="kaisei.html#income"><span class="k">所</span><h3>所得税</h3><p>家事支援サービス税制、新築マンションの超短期売買、扶養控除など</p><span class="go">解説を見る →</span></a>
+      <a href="kaisei.html#corporate"><span class="k">法</span><h3>法人税</h3><p>賃上げ促進税制、交際費、少額の資産の損金算入など</p><span class="go">解説を見る →</span></a>
+      <a href="kaisei.html#consumption"><span class="k">消</span><h3>消費税</h3><p>金地金の仕入税額控除、高額特定資産、非課税の追加など</p><span class="go">解説を見る →</span></a>
+      <a href="kaisei.html#inheritance"><span class="k">相</span><h3>相続税・贈与税</h3><p>事業承継税制の新たな特例、住宅取得等資金の贈与など</p><span class="go">解説を見る →</span></a>
+      <a href="kaisei.html#other"><span class="k">他</span><h3>その他</h3><p>国際課税、税理士制度、e-Tax、関税など</p><span class="go">解説を見る →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band flow" id="works">
   <div class="in">
     <h2>辞書のほかに、こんなことを発信しています</h2>
     <p class="lead">出典にあたれる形で、税の決まりを短く、正確に伝えることを心がけています。</p>
@@ -119,7 +134,7 @@
   </div>
 </section>
 
-<section class="band flow" id="updates">
+<section class="band" id="updates">
   <div class="in">
     <h2>更新履歴</h2>
     <p class="lead">このホームページと、4つの税の辞書の主な更新です。</p>
@@ -179,6 +194,15 @@
 </footer>
 
 <script src="tips.js"></script>
+<script>
+// 税制改正解説の説明文に、年度と出典（速報かどうか）を入れる
+fetch('data/kaisei.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(d => {
+  if (!d) return;
+  const lead = document.getElementById('kLead');
+  lead.textContent = `${d.year}税制改正の内容を、税目ごとに、改正前と改正後、適用時期の一覧でまとめています。` +
+    (d.status === '速報' ? '財務省への掲載前のため、自由民主党の公表した大綱をもとにした速報です。' : '');
+}).catch(() => {});
+</script>
 <script>
 {
   const icon = d => `<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--acc)" aria-hidden="true">${d}</svg>`;
