@@ -56,7 +56,7 @@
   <div class="in">
     <h1 id="ktitle">税制改正解説</h1>
     <div class="rule"></div>
-    <p>税制改正の内容を、税目ごとにまとめています。改正前と改正後、いつから適用されるかを一覧で確認できます。</p>
+    <p>税制改正の内容を、地方税も含めて税目ごとにまとめています。改正前と改正後、いつから適用されるかを一覧で確認できます。</p>
   </div>
 </section>
 
@@ -81,7 +81,7 @@
 <script>
 {
   const CATS = [
-    ['income', '所得税'], ['corporate', '法人税'], ['consumption', '消費税'], ['inheritance', '相続税・贈与税'], ['other', 'その他']
+    ['income', '所得税'], ['corporate', '法人税'], ['consumption', '消費税'], ['inheritance', '相続税・贈与税'], ['local', '地方税'], ['other', 'その他']
   ];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const day = d => { const [y, m, dd] = String(d).split('-').map(Number); return `${y}年${m}月${dd}日`; };
@@ -131,7 +131,7 @@
         <p><a href="${esc(s.page)}" target="_blank" rel="noopener">出典のページ</a>${s.pdf ? `　<a href="${esc(s.pdf)}" target="_blank" rel="noopener">資料（PDF）</a>` : ''}</p>`;
     }
     f.hidden = false;
-    document.getElementById('ksrc').innerHTML = `ここに載せているのは主な項目で、全ての改正を網羅するものではありません。正確な内容は<a href="${esc(s.pdf || s.page)}" target="_blank" rel="noopener">大綱の本文</a>でご確認ください。地方税の改正は省略しています。`;
+    document.getElementById('ksrc').innerHTML = `ここに載せているのは主な項目で、全ての改正を網羅するものではありません。正確な内容は<a href="${esc(s.pdf || s.page)}" target="_blank" rel="noopener">大綱の本文</a>でご確認ください。`;
     draw();
   }).catch(() => { count.textContent = '税制改正の内容を読み込めませんでした。時間をおいて開き直してください。'; });
 }
