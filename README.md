@@ -46,3 +46,12 @@ GitHub Pages で公開するときは、Settings → Pages で公開元のブラ
 - `status` が `"速報"` のときは、財務省に大綱が載る前であることと、出典（自由民主党の発表ページ・PDF）、財務省のページへのリンクを表示する。
 - 財務省に掲載されたら、`source` を財務省の資料に差し替え、`status` を `"確定"` などに変える。
 - 各項目は `tax`（income / corporate / consumption / inheritance / local / other）、`kind`（新設・拡充・見直し・延長・廃止・検討）、`title`、`summary`、必要に応じて `before`・`after`・`when` を持つ。
+
+## シーズン特集
+
+トップページの「シーズン特集」と `season.html` は `data/season.json` を読んで表示する（共通の処理は `season.js`）。
+
+- 各特集は `id`、`months`（その特集を出す月）、`label`、`title`、`lead`、`highlights`、`updated`、`sections`（`h` 見出し、`p` 段落、`table`、`list`、`note`）、`links`、`source` を持つ。
+- 今月が `months` に入っている特集をトップに出す。どれにも当たらないときは、`updated` がいちばん新しい特集を出す。
+- `season.html#特集のid` で、その特集を直接開ける。
+- 季節の特集を足すときは、`features` に1件足す（例：1月〜3月は確定申告）。

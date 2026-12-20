@@ -67,6 +67,15 @@ nav a:hover{background:#26344a;color:var(--gold2)}
 .dict .go{font-size:14px;color:var(--acc);font-weight:700}
 .kdict{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));margin-top:28px}
 .kdict .k{font-size:34px}
+.scard{display:block;margin-top:28px;background:var(--navy);color:var(--paper);border-radius:16px;padding:28px 30px;text-decoration:none;border:1px solid var(--navy);transition:border-color .15s}
+.scard:hover{border-color:var(--gold)}
+.scard .slabel{display:inline-block;background:var(--gold);color:var(--navy);border-radius:999px;padding:2px 14px;font-size:14px;font-weight:700}
+.scard h3{font-family:"Shippori Mincho",serif;font-size:clamp(24px,3vw,30px);color:var(--paper);margin:12px 0 8px}
+.scard p{color:#c9cfd8;max-width:46em;line-height:1.9;margin:0}
+.scard ul{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:16px 0 0}
+.scard li{border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:5px 14px;font-size:14px}
+.scard .go{display:inline-block;margin-top:18px;color:var(--gold2);font-weight:700}
+@media(max-width:520px){.scard{padding:22px 18px}}
 .note{font-size:14px;color:var(--sub);margin-top:20px}
 
 /* サイトについて・ご意見 */

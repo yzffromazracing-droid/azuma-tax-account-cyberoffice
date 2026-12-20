@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>シーズン特集</title>
+<meta name="claude:search" content="季節ごとの税の手続をまとめたシーズン特集のページ。11月・12月は年末調整（令和8年分）の特集で、基礎控除の引上げなどの変更点の表、対象になる人、そろえる書類、令和9年1月までの日程、国税庁の資料へのリンクを載せる。紺と金の配色に明朝体の見出し。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+.ahead{background:var(--navy);color:var(--paper)}
+.ahead .slabel{display:inline-block;background:var(--gold);color:var(--navy);border-radius:999px;padding:2px 14px;font-size:14px;font-weight:700}
+.ahead h1{font-size:clamp(30px,4.4vw,46px);letter-spacing:.04em;color:var(--paper);margin-top:14px}
+.ahead .rule{width:72px;height:2px;background:var(--gold);margin:16px 0}
+.ahead p{color:#c9cfd8;max-width:44em}
+.ahead .sdate{display:block;margin-top:10px;font-size:14px;color:#aab3c0}
+.hl{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;padding:0;list-style:none}
+.hl li{border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:6px 16px;font-size:15px}
+.toc{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 8px;padding:0;list-style:none;font-size:15px}
+.toc a{color:var(--acc)}
+.ssec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin-top:20px;scroll-margin-top:84px}
+.ssec h2{font-family:"Shippori Mincho",serif;font-size:clamp(20px,2.4vw,24px);color:var(--ink);margin:0 0 10px}
+.ssec p{margin:8px 0 0;line-height:1.95;color:var(--ink)}
+.ssec ul{margin:10px 0 0;padding-left:1.3em;line-height:1.9}
+.ssec li{margin:4px 0}
+.ssec .snote{margin-top:14px;font-size:14px;color:var(--sub);line-height:1.85;border-left:3px solid var(--gold);padding-left:12px}
+.twrap{overflow-x:auto;margin-top:14px;-webkit-overflow-scrolling:touch}
+.stable{border-collapse:collapse;width:100%;min-width:520px;font-size:15px;display:table}
+.stable th,.stable td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.stable th{background:light-dark(#f3efe6,#202c3e);font-weight:700;color:var(--ink)}
+.stable td:not(:first-child){white-space:nowrap}
+.stable.wide td:not(:first-child){white-space:normal}
+.slinks{margin-top:20px}
+.slinks ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.slinks a{color:var(--acc)}
+.ssrc{margin-top:22px;color:var(--sub);font-size:14px;line-height:1.9}
+.others{margin-top:36px}
+.others h2{font-size:20px}
+.others ul{list-style:none;padding:0;margin:10px 0 0}
+.others a{color:var(--acc)}
+@media(max-width:520px){.ssec{padding:20px 16px}}
+</style>
+<!-- アクセス解析（GoatCounter。Cookie を使わず、個人を特定しない） -->
+<script data-goatcounter="https://azuma-tax-office.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="in">
+    <a class="logo" href="./"><b>AZUMA</b><span>Tax Accountant Office</span></a>
+    <nav aria-label="サイト内">
+      <a href="./#tools">税の辞書</a>
+      <a href="./#season">特集</a>
+      <a href="./#contact">ご意見</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="band ahead">
+  <div class="in" id="shead">
+    <h1>シーズン特集</h1>
+    <div class="rule"></div>
+    <p>季節ごとの税の手続を、まとめて確認できるページです。</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in" id="sbody"><p class="empty">特集を読み込んでいます…</p></div>
+</section>
+</main>
+
+<footer>
+  <div class="band"><div class="in">
+    <span>© AZUMA Tax Accountant Office</span>
+    <span>このサイトの情報は一般的な内容です。個別のご判断は国税庁の資料や税理士にご確認ください。このサイトでは、個別の税務相談や業務のご依頼は受け付けていません。</span>
+  </div></div>
+</footer>
+
+<script src="season.js"></script>
+<script>
+{
+  const S = window.SEASON, head = document.getElementById('shead'), body = document.getElementById('sbody');
+  const esc = S.esc;
+  const table = t => `<div class="twrap"><table class="stable${t.head.length > 3 ? '' : ' wide'}"><thead><tr>${t.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${
+    t.rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+  const draw = (list) => {
+    const want = location.hash.slice(1);
+    const f = list.find(x => x.id === want) || S.current(list);
+    if (!f) { body.innerHTML = '<p class="empty">いまの時期の特集はありません。</p>'; return; }
+    document.title = `${f.title}｜シーズン特集`;
+    head.innerHTML = `<span class="slabel">${esc(f.label)}</span><h1>${esc(f.title)}</h1><div class="rule"></div><p>${esc(f.lead)}</p>
+      <ul class="hl">${(f.highlights || []).map(h => `<li>${esc(h)}</li>`).join('')}</ul>
+      <span class="sdate">更新日：${esc(S.day(f.updated))}</span>`;
+    const secs = f.sections.map((s, i) => `<section class="ssec" id="s${i + 1}">
+      <h2>${esc(s.h)}</h2>
+      ${(s.p || []).map(x => `<p>${esc(x)}</p>`).join('')}
+      ${s.table ? table(s.table) : ''}
+      ${s.list ? `<ul>${s.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+      ${s.note ? `<p class="snote">${esc(s.note)}</p>` : ''}
+    </section>`).join('');
+    const others = list.filter(x => x !== f);
+    body.innerHTML = `<ul class="toc" aria-label="目次">${f.sections.map((s, i) => `<li><a href="#s${i + 1}" data-jump>${esc(s.h.replace(/^今年の主な変更点[①-⑨]　/, ''))}</a></li>`).join('')}</ul>
+      ${secs}
+      <section class="ssec slinks"><h2>くわしく確かめる</h2><ul>${(f.links || []).map(l => `<li><a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a></li>`).join('')}</ul></section>
+      <p class="ssrc">出典：${esc(f.source)}。ここに載せているのは主な内容です。個別の判断は国税庁の資料でご確認ください。</p>
+      ${others.length ? `<div class="others"><h2>ほかの特集</h2><ul>${others.map(o => `<li><a href="season.html#${esc(o.id)}">${esc(o.label)}：${esc(o.title)}</a></li>`).join('')}</ul></div>` : ''}`;
+  };
+
+  // 目次のリンクはページ内を移動するだけにして、特集の切替え（#特集ID）と混ざらないようにする
+  body.addEventListener('click', e => {
+    const a = e.target.closest('a[data-jump]'); if (!a) return;
+    e.preventDefault(); document.querySelector(a.getAttribute('href')).scrollIntoView({ block: 'start' });
+  });
+
+  let all = [];
+  addEventListener('hashchange', () => all.length && draw(all));
+  addEventListener('claude:export', e => {
+    const f = all.find(x => x.id === location.hash.slice(1)) || S.current(all);
+    if (f) e.detail.setRows('#sbody', f.sections.map(s => ({ 見出し: s.h, 本文: [...(s.p || []), ...(s.list || []), s.note || ''].join(' ') })));
+  });
+  S.load().then(list => { all = list; draw(list); }).catch(() => { body.innerHTML = '<p class="empty">特集を読み込めませんでした。時間をおいて開き直してください。</p>'; });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

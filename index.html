@@ -18,6 +18,7 @@
   <div class="in">
     <a class="logo" href="#top"><b>AZUMA</b><span>Tax Accountant Office</span></a>
     <nav aria-label="ページ内">
+      <a href="#season">特集</a>
       <a href="#tools">税の辞書</a>
       <a href="#tips">豆知識</a>
       <a href="#kaisei">税制改正</a>
@@ -89,6 +90,14 @@
     </svg>
     <img src="azuma.webp" width="560" height="951" alt="AZUMA の似顔絵。紺のスーツ姿で、電卓と鞄を持っている">
     </div>
+  </div>
+</section>
+
+<section class="band flow" id="season">
+  <div class="in">
+    <h2>シーズン特集</h2>
+    <p class="lead">いまの時期に必要な税の手続を、まとめて確認できます。</p>
+    <div id="seasonBox"><p class="empty">特集を読み込んでいます…</p></div>
   </div>
 </section>
 
@@ -194,6 +203,20 @@
   </div></div>
 </footer>
 
+<script src="season.js"></script>
+<script>
+// シーズン特集：今月の特集をトップに出す
+SEASON.load().then(list => {
+  const f = SEASON.current(list), box = document.getElementById('seasonBox'), e = SEASON.esc;
+  if (!f) { document.getElementById('season').hidden = true; return; }
+  box.innerHTML = `<a class="scard" href="season.html#${e(f.id)}">
+    <span class="slabel">${e(f.label)}</span>
+    <h3>${e(f.title)}</h3>
+    <p>${e(f.lead)}</p>
+    <ul>${(f.highlights || []).map(h => `<li>${e(h)}</li>`).join('')}</ul>
+    <span class="go">特集を読む →</span></a>`;
+}).catch(() => { document.getElementById('season').hidden = true; });
+</script>
 <script src="tips.js"></script>
 <script>
 // 税制改正解説の説明文に、年度と出典（速報かどうか）を入れる
