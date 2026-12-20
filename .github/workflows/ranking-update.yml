@@ -1,0 +1,37 @@
+name: 豆知識の閲覧順位の更新
+
+# 毎日 4:37（日本時間）に、豆知識ごとの閲覧数を GoatCounter から集めて data/ranking.json を作り直し、
+# 変わっていれば main に残す。トップの「税の豆知識」欄とアーカイブの「よく読まれている豆知識」がこれを読む。
+# GoatCounter の設定で「Allow adding visitor counts on your website」を有効にしておく（鍵やトークンは要らない）。
+on:
+  schedule:
+    - cron: "37 19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ranking-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: data/ranking.json を作り直す
+        run: python3 scripts/build_ranking.py
+      - name: 変わっていれば main に残す
+        run: |
+          git add data/ranking.json
+          git diff --cached --quiet && { echo "閲覧順位は変わっていません"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "豆知識の閲覧順位を更新"
+          for i in 1 2 3; do
+            git push -q origin HEAD:main && { echo "更新しました"; exit 0; }
+            sleep 5; git pull -q --rebase origin main || true
+          done
+          exit 1

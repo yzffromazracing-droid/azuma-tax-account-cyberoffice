@@ -29,3 +29,12 @@ GitHub Pages で公開するときは、Settings → Pages で公開元のブラ
 ```
 
 `tags` には、対象を `home`（ホームページ）・`consumption`（消費税区分辞書）・`income`（所得税区分辞書）・`corporate`（法人税区分辞書）・`inheritance`（相続税区分辞書）から選んで入れる（いくつでも）。最後の行の後ろには `,` を付けない。
+
+## アクセス解析と閲覧順位
+
+- アクセス解析は GoatCounter（`https://azuma-tax-office.goatcounter.com`。Cookie を使わず、個人を特定しない）。`index.html` と `archive.html` の `<head>` で読み込み、ページの閲覧を数える
+- 豆知識を開いたとき（「続きを読む」を押したとき・アーカイブへのリンクから直接開いたとき）は、その投稿を `/tips/税目-日付` として数える（`tips.js` の `countView`。同じタブで同じ投稿は1回だけ）
+- `scripts/build_ranking.py` … 投稿ごとの閲覧数を GoatCounter の `/counter/パス.json` から読んで `data/ranking.json` を作る（直近365日の投稿。閲覧0件は書き出さない）。GoatCounter の Settings で「Allow adding visitor counts on your website」を有効にしておく
+- `.github/workflows/ranking-update.yml` … 毎日 4:37（日本時間）に上のスクリプトを動かし、変わっていれば main に残す
+- トップの豆知識欄とアーカイブに「よく読まれている豆知識」として上位5件を出す（アーカイブでは選んでいる税目の順位）。閲覧のある投稿が3件に満たないうちは出さない
+- 自分の閲覧を数えないときは、そのブラウザでホームページのアドレスの最後に `#toggle-goatcounter` を付けて一度開く（もう一度開くと元に戻る）

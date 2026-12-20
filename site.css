@@ -133,6 +133,19 @@ footer .band{padding-block:28px}
 .empty{color:var(--sub);padding:24px 0}
 .allbtn{margin-top:26px}
 
+/* よく読まれている豆知識 */
+.rank{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px clamp(18px,3vw,28px);margin-top:20px}
+.rank h3{font-size:18px;margin-bottom:6px}
+.rank ol{margin:0;padding:0;list-style:none;counter-reset:r}
+.rank li{counter-increment:r;border-top:1px solid var(--line)}
+.rank li:first-child{border-top:0}
+.rank a{display:grid;grid-template-columns:2em auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;text-decoration:none;color:var(--ink)}
+.rank a::before{content:counter(r);font-family:"Shippori Mincho",serif;font-weight:700;font-size:20px;color:var(--acc);text-align:center}
+.rank a:hover b{color:var(--acc)}
+.rank b{font-weight:500;font-size:15px}
+.rank small{color:var(--sub);font-size:13px;white-space:nowrap}
+@media(max-width:520px){.rank a{grid-template-columns:2em minmax(0,1fr) auto}.rank .badge{display:none}}
+
 /* 更新履歴 */
 .upd{list-style:none;margin:32px 0 0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px}
 .upd li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:6px 20px;padding:18px clamp(18px,3vw,28px);border-top:1px solid var(--line)}

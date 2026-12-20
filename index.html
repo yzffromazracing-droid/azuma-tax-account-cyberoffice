@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="site.css">
+<!-- アクセス解析（GoatCounter。Cookie を使わず、個人を特定しない）。自分の閲覧を数えないときは、ページのアドレスの最後に #toggle-goatcounter を付けて一度開く -->
+<script data-goatcounter="https://azuma-tax-office.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -104,6 +106,7 @@
     <p class="lead">Facebookに毎日投稿している豆知識を、税目ごとに載せています。税目を選ぶと、その最新の投稿が表示されます。</p>
     <div class="tabs" role="tablist" aria-label="税目" id="tipTabs"></div>
     <div class="tipwrap" id="tipBox"><p class="empty">豆知識を読み込んでいます…</p></div>
+    <div id="tipRank"></div>
     <a class="btn p allbtn" id="tipAll" href="archive.html">過去の豆知識をすべて見る</a>
   </div>
 </section>
@@ -139,6 +142,7 @@
         <dt>名前</dt><dd>AZUMA</dd>
         <dt>資格</dt><dd>税理士</dd>
         <dt>内容</dt><dd>税の辞書の公開と、税に関する情報の発信</dd>
+        <dt>アクセス解析</dt><dd>よく読まれている豆知識を調べるため、Cookieを使わず個人を特定しない形のアクセス解析（GoatCounter）を使っています。</dd>
         <dt>制作</dt><dd>サイトや辞書のプログラミングにはAI（Claude）を使っていますが、内容については、人間である私が確認しています。</dd>
         <dt>ご相談</dt><dd>このサイトでは、個別の税務相談や業務のご依頼は受け付けていません。所属税理士のため、所属先の事務所の許可を得なければ、個人的に業務にあたれない仕組みとなっています。</dd>
       </dl>
@@ -231,6 +235,7 @@
     posts = list;
     T.ORDER.forEach(k => { const n = list.filter(p => p.tax === k).length; document.getElementById('tab-' + k).insertAdjacentHTML('beforeend', `<small>${n}件</small>`); });
     show(list.length ? list[0].tax : T.ORDER[0]);
+    T.loadRanking().then(r => { document.getElementById('tipRank').innerHTML = T.rankBox(r, list, '', 5, p => 'archive.html#' + T.esc(T.anchor(p))); });
   }).catch(() => { box.innerHTML = '<p class="empty">豆知識を読み込めませんでした。時間をおいて開き直してください。</p>'; });
 
   // 更新履歴（data/updates.json。新しいものを上に書き足す）

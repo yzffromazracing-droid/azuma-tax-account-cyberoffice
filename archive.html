@@ -24,6 +24,8 @@
 .list .tip{scroll-margin-top:84px}
 .list .tip.hit{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
 </style>
+<!-- アクセス解析（GoatCounter。Cookie を使わず、個人を特定しない）。自分の閲覧を数えないときは、ページのアドレスの最後に #toggle-goatcounter を付けて一度開く -->
+<script data-goatcounter="https://azuma-tax-office.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -53,6 +55,7 @@
       <div class="tabs" role="tablist" aria-label="税目" id="tabs"></div>
       <label class="search"><span class="sr" style="position:absolute;left:-9999px">キーワードで探す</span><input id="q" type="search" placeholder="キーワードで探す（例：医療費、インボイス）" autocomplete="off"></label>
     </div>
+    <div id="rank"></div>
     <p class="count" id="count" aria-live="polite">豆知識を読み込んでいます…</p>
     <div class="list" id="list"></div>
   </div>
@@ -70,8 +73,8 @@
 <script>
 {
   const T = window.TIPS, tabs = document.getElementById('tabs'), list = document.getElementById('list'),
-    q = document.getElementById('q'), count = document.getElementById('count');
-  let posts = [], tax = 'all';
+    q = document.getElementById('q'), count = document.getElementById('count'), rank = document.getElementById('rank');
+  let posts = [], ranking = [], tax = 'all';
 
   // ひらがな・カタカナ、全角・半角、大文字・小文字の違いを無視して比べる
   const norm = s => String(s || '').normalize('NFKC').toLowerCase().replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
@@ -89,6 +92,7 @@
     count.textContent = posts.length ? `${name}：${rows.length}件${q.value.trim() ? '（「' + q.value.trim() + '」で検索）' : ''}` : 'まだ豆知識は載っていません。';
     list.innerHTML = rows.length ? rows.map(p => T.card(p, true)).join('') : (posts.length ? '<p class="empty">当てはまる豆知識はありません。言葉を変えて探してください。</p>' : '');
     T.wireFolds(list);
+    rank.innerHTML = T.rankBox(ranking, posts, tax === 'all' ? '' : tax, 5, p => '#' + T.esc(T.anchor(p)));
   };
 
   const fromHash = () => {
@@ -105,6 +109,7 @@
     if (body && btn) btn.click();
     list.querySelectorAll('.hit').forEach(x => x.classList.remove('hit'));
     el.classList.add('hit');
+    T.countView(el.id, el.dataset.label);
     el.scrollIntoView({ block: 'start' });
   };
 
@@ -123,8 +128,8 @@
     日付: p.date, 税目: T.TAXES[p.tax].name, 見出し: p.title, 本文: p.body, 辞書: T.TAXES[p.tax].url, Facebook: T.fbUrl(p.post_id)
   }))));
 
-  T.load().then(rows => {
-    posts = rows;
+  Promise.all([T.load(), T.loadRanking()]).then(([rows, rk]) => {
+    posts = rows; ranking = rk;
     ['all', ...T.ORDER].forEach(k => { document.getElementById('n-' + k).textContent = `${k === 'all' ? rows.length : rows.filter(p => p.tax === k).length}件`; });
     const id = fromHash(); draw(); goTo(id);
   }).catch(() => { count.textContent = '豆知識を読み込めませんでした。時間をおいて開き直してください。'; });
