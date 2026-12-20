@@ -65,7 +65,7 @@ nav a:hover{background:#26344a;color:var(--gold2)}
 .dict h3{font-size:21px}
 .dict p{color:var(--sub);font-size:15px;flex:1}
 .dict .go{font-size:14px;color:var(--acc);font-weight:700}
-.kdict{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:28px}
+.kdict{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));margin-top:28px}
 .kdict .k{font-size:34px}
 .note{font-size:14px;color:var(--sub);margin-top:20px}
 

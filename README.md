@@ -41,8 +41,8 @@ GitHub Pages で公開するときは、Settings → Pages で公開元のブラ
 
 ## 税制改正解説
 
-`kaisei.html` は `data/kaisei.json` を読んで、税制改正の主な内容を税目ごと（所得税・法人税・消費税・相続税・贈与税・その他）に表示する。
+`kaisei.html` は `data/kaisei.json` を読んで、税制改正の主な内容を税目ごと（所得税・法人税・消費税・相続税・贈与税・地方税・その他）に表示する。
 
 - `status` が `"速報"` のときは、財務省に大綱が載る前であることと、出典（自由民主党の発表ページ・PDF）、財務省のページへのリンクを表示する。
 - 財務省に掲載されたら、`source` を財務省の資料に差し替え、`status` を `"確定"` などに変える。
-- 各項目は `tax`（income / corporate / consumption / inheritance / other）、`kind`（新設・拡充・見直し・延長・廃止・検討）、`title`、`summary`、必要に応じて `before`・`after`・`when` を持つ。
+- 各項目は `tax`（income / corporate / consumption / inheritance / local / other）、`kind`（新設・拡充・見直し・延長・廃止・検討）、`title`、`summary`、必要に応じて `before`・`after`・`when` を持つ。
