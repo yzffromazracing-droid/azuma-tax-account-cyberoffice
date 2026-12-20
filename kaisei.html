@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>税制改正解説</title>
+<meta name="claude:search" content="令和9年度税制改正を、所得税・法人税・消費税・相続税・贈与税・その他の税目ごとにまとめた解説ページ。財務省に大綱が載る前の速報で、自民党の大綱を出典に、改正前と改正後、適用時期を一覧にしている。紺と金の配色に明朝体の見出し。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+.ahead{background:var(--navy);color:var(--paper)}
+.ahead h1{font-size:clamp(30px,4.4vw,46px);letter-spacing:.04em;color:var(--paper)}
+.ahead .rule{width:72px;height:2px;background:var(--gold);margin:16px 0}
+.ahead p{color:#c9cfd8;max-width:42em}
+.flash{margin-top:22px;border:1px solid var(--gold);border-left-width:6px;border-radius:10px;background:var(--card);padding:16px 20px;color:var(--ink)}
+.flash b.tag{display:inline-block;background:var(--gold);color:var(--navy);border-radius:999px;padding:1px 12px;font-size:13px;margin-right:8px}
+.flash p{margin:6px 0 0;color:var(--sub);font-size:15px}
+.flash a{color:var(--acc)}
+.kitems{display:grid;gap:18px;margin-top:22px}
+.kitem{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.kitem h3{font-family:"Shippori Mincho",serif;font-size:20px;margin:8px 0 6px;color:var(--ink)}
+.kitem p{margin:0;color:var(--ink);line-height:1.9}
+.kind{display:inline-block;padding:2px 12px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid var(--gold);color:var(--acc)}
+.kind.k-new{background:var(--gold);color:var(--navy)}
+.kind.k-end{border-color:var(--sub);color:var(--sub)}
+.kitem dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px 14px;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:15px}
+.kitem dt,.kitem dd{padding:0;border:0}
+.kitem dt{color:var(--sub);font-weight:700}
+.kitem dd{margin:0;color:var(--ink)}
+.kitem dd.after{font-weight:700}
+.kcount{margin-top:18px;color:var(--sub);font-size:15px}
+.ksrc{margin-top:28px;color:var(--sub);font-size:14px;line-height:1.9}
+.ksrc a{color:var(--acc)}
+@media(max-width:520px){.kitem{padding:18px 16px}.kitem dl{grid-template-columns:1fr;gap:2px}.kitem dd{margin-bottom:8px}}
+</style>
+<!-- アクセス解析（GoatCounter。Cookie を使わず、個人を特定しない） -->
+<script data-goatcounter="https://azuma-tax-office.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="in">
+    <a class="logo" href="./"><b>AZUMA</b><span>Tax Accountant Office</span></a>
+    <nav aria-label="サイト内">
+      <a href="./#tools">税の辞書</a>
+      <a href="./#tips">豆知識</a>
+      <a href="./#contact">ご意見</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="band ahead">
+  <div class="in">
+    <h1 id="ktitle">税制改正解説</h1>
+    <div class="rule"></div>
+    <p>税制改正の内容を、税目ごとにまとめています。改正前と改正後、いつから適用されるかを一覧で確認できます。</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <div class="flash" id="flash" hidden></div>
+    <div class="tabs" role="tablist" aria-label="税目" id="ktabs"></div>
+    <p class="kcount" id="kcount" aria-live="polite">税制改正の内容を読み込んでいます…</p>
+    <div class="kitems" id="kitems"></div>
+    <p class="ksrc" id="ksrc"></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="band"><div class="in">
+    <span>© AZUMA Tax Accountant Office</span>
+    <span>このサイトの情報は一般的な内容です。個別のご判断は国税庁の資料や税理士にご確認ください。このサイトでは、個別の税務相談や業務のご依頼は受け付けていません。</span>
+  </div></div>
+</footer>
+
+<script>
+{
+  const CATS = [
+    ['income', '所得税'], ['corporate', '法人税'], ['consumption', '消費税'], ['inheritance', '相続税・贈与税'], ['other', 'その他']
+  ];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const day = d => { const [y, m, dd] = String(d).split('-').map(Number); return `${y}年${m}月${dd}日`; };
+  const reiwa = d => { const [y, m, dd] = String(d).split('-').map(Number); return `令和${y - 2018}年${m}月${dd}日`; };
+  const kindCls = k => k === '新設' ? 'kind k-new' : (k === '廃止' || k === '検討') ? 'kind k-end' : 'kind';
+  const tabs = document.getElementById('ktabs'), box = document.getElementById('kitems'), count = document.getElementById('kcount');
+  let data = null, cat = 'income';
+
+  const fromHash = () => { const h = location.hash.slice(1); if (CATS.some(c => c[0] === h)) cat = h; };
+  const row = (k, v, cls) => v ? `<dt>${k}</dt><dd${cls ? ` class="${cls}"` : ''}>${esc(v)}</dd>` : '';
+
+  const draw = () => {
+    tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.cat === cat)));
+    const items = data.items.filter(i => i.tax === cat);
+    count.textContent = `${CATS.find(c => c[0] === cat)[1]}：${items.length}項目（主なもの）`;
+    box.innerHTML = items.map(i => `<article class="kitem">
+      <span class="${kindCls(i.kind)}">${esc(i.kind)}</span>
+      <h3>${esc(i.title)}</h3>
+      <p>${esc(i.summary)}</p>
+      ${(i.before || i.after || i.when) ? `<dl>${row('改正前', i.before)}${row('改正後', i.after, 'after')}${row('適用時期', i.when)}</dl>` : ''}
+    </article>`).join('');
+  };
+
+  tabs.innerHTML = CATS.map(([k, n]) => `<button type="button" role="tab" data-cat="${k}" aria-selected="false">${n}<small id="kn-${k}"></small></button>`).join('');
+  tabs.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || !data) return;
+    cat = b.dataset.cat; history.replaceState(null, '', '#' + cat); draw();
+  });
+  addEventListener('hashchange', () => { fromHash(); if (data) draw(); });
+
+  addEventListener('claude:export', e => data && e.detail.setRows('#kitems', data.items.map(i => ({
+    税目: CATS.find(c => c[0] === i.tax)[1], 区分: i.kind, 項目: i.title, 内容: i.summary, 改正前: i.before || '', 改正後: i.after || '', 適用時期: i.when || ''
+  }))));
+
+  fetch('data/kaisei.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+    data = d; fromHash();
+    document.getElementById('ktitle').textContent = `${d.year}税制改正解説`;
+    document.title = `${d.year}税制改正解説`;
+    CATS.forEach(([k]) => { document.getElementById('kn-' + k).textContent = `${d.items.filter(i => i.tax === k).length}件`; });
+    const s = d.source, f = document.getElementById('flash');
+    if (d.status === '速報') {
+      f.innerHTML = `<b class="tag">速報</b><b>${esc(s.name)}（${esc(reiwa(s.date))}）をもとにまとめています。</b>
+        <p>${esc(day(d.checked))}の時点で、財務省のホームページにはまだ大綱が掲載されていないため、自由民主党の公表資料を出典にしています。今後の閣議決定や法律の改正で、内容が変わることがあります。財務省に掲載されたら、そちらに合わせて見直します。</p>
+        <p><a href="${esc(s.page)}" target="_blank" rel="noopener">自由民主党の発表ページ</a>　<a href="${esc(s.pdf)}" target="_blank" rel="noopener">大綱（PDF）</a>　<a href="${esc(d.mof)}" target="_blank" rel="noopener">財務省 ${esc(d.year)}税制改正のページ</a></p>`;
+    } else {
+      f.innerHTML = `<b>${esc(s.name)}（${esc(reiwa(s.date))}）をもとにまとめています。</b>
+        <p><a href="${esc(s.page)}" target="_blank" rel="noopener">出典のページ</a>${s.pdf ? `　<a href="${esc(s.pdf)}" target="_blank" rel="noopener">資料（PDF）</a>` : ''}</p>`;
+    }
+    f.hidden = false;
+    document.getElementById('ksrc').innerHTML = `ここに載せているのは主な項目で、全ての改正を網羅するものではありません。正確な内容は<a href="${esc(s.pdf || s.page)}" target="_blank" rel="noopener">大綱の本文</a>でご確認ください。地方税の改正は省略しています。`;
+    draw();
+  }).catch(() => { count.textContent = '税制改正の内容を読み込めませんでした。時間をおいて開き直してください。'; });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
