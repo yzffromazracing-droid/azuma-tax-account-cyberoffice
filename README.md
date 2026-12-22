@@ -62,3 +62,9 @@ GitHub Pages で公開するときは、Settings → Pages で公開元のブラ
 
 - SNS のクローラーは JavaScript を動かさないので、タイトル・説明文は HTML に直接書いている。シーズン特集の内容を入れ替えたら、`season.html` の `og:title`・`og:description` も合わせて書き換える。
 - 変更後に Facebook で古い表示が残るときは、シェアデバッガー（https://developers.facebook.com/tools/debug/）で URL を入れて「もう一度スクレイピング」を押す。
+
+## Google 検索
+
+- `google0ebc5d949ce3912e.html`：Google サーチコンソールの所有権確認用ファイル（HTML ファイルによる確認）。消すと確認が外れるので残しておく。
+- `sitemap.xml`：公開ページ（トップ・アーカイブ・税制改正解説・シーズン特集）の一覧。ページを足したら、ここにも足す。
+- `robots.txt`：クロールを許可し、サイトマップの場所を書いている。ただし、このサイトは `github.io` の下のフォルダーにあるため、検索エンジンが読むのはドメイン直下の robots.txt だけで、このファイルは参考扱いになる。サイトマップはサーチコンソールの「サイトマップ」から送信する。

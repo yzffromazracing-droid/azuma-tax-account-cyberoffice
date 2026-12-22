@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yzffromazracing-droid.github.io/azuma-tax-account-cyberoffice/sitemap.xml
