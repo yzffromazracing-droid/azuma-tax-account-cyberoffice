@@ -222,16 +222,17 @@
 
 <script src="season.js"></script>
 <script>
-// シーズン特集：今月の特集をトップに出す
+// シーズン特集：今月の特集をトップに出す（重なる時期は複数並べる）
 SEASON.load().then(list => {
-  const f = SEASON.current(list), box = document.getElementById('seasonBox'), e = SEASON.esc;
-  if (!f) { document.getElementById('season').hidden = true; return; }
-  box.innerHTML = `<a class="scard" href="season.html#${e(f.id)}">
+  const act = SEASON.active(list), cur = SEASON.current(list), box = document.getElementById('seasonBox'), e = SEASON.esc;
+  const show = act.length ? act : (cur ? [cur] : []);
+  if (!show.length) { document.getElementById('season').hidden = true; return; }
+  box.innerHTML = show.map(f => `<a class="scard" href="season.html#${e(f.id)}">
     <span class="slabel">${e(f.label)}</span>
     <h3>${e(f.title)}</h3>
     <p>${e(f.lead)}</p>
     <ul>${(f.highlights || []).map(h => `<li>${e(h)}</li>`).join('')}</ul>
-    <span class="go">特集を読む →</span></a>`;
+    <span class="go">特集を読む →</span></a>`).join('');
 }).catch(() => { document.getElementById('season').hidden = true; });
 </script>
 <script src="tips.js"></script>
