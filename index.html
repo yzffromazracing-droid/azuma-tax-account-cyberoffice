@@ -308,7 +308,8 @@ fetch('data/kaisei.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : nul
   const SHOW = 8, upd = document.getElementById('upd'), more = document.getElementById('updMore');
   const tagName = k => k === 'home' ? 'ホームページ' : (T.TAXES[k] ? T.TAXES[k].dict : '');
   fetch('data/updates.json', { cache: 'no-cache' }).then(r => r.json()).then(list => {
-    const rows = (Array.isArray(list) ? list : []).filter(u => u && u.date && u.text)
+    // 日付が今日より先の項目は、その日になるまで出さない（公開予定の更新を先に書いておける）
+    const rows = (Array.isArray(list) ? list : []).filter(u => u && u.date && u.text && String(u.date) <= SEASON.today())
       .sort((a, b) => String(b.date).localeCompare(String(a.date)));
     upd.innerHTML = rows.map((u, i) => `<li${i >= SHOW ? ' hidden' : ''}><time datetime="${T.esc(u.date)}">${T.dateLabel(u.date)}</time><div><p class="tags">${(u.tags || []).filter(tagName).map(k => `<span class="badge b-${T.esc(k)}">${tagName(k)}</span>`).join('')}</p><p>${T.esc(u.text)}</p></div></li>`).join('');
     if (rows.length > SHOW) more.hidden = false;
