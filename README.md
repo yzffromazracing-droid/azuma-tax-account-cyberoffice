@@ -55,12 +55,14 @@ GitHub Pages で公開するときは、Settings → Pages で公開元のブラ
 - 今月が `months` に入っている特集をトップに出す。どれにも当たらないときは、`updated` がいちばん新しい特集を出す。
 - `season.html#特集のid` で、その特集を直接開ける。
 - 季節の特集を足すときは、`features` に1件足す（例：1月〜3月は確定申告）。
+- `from`（公開日、YYYY-MM-DD）を付けた特集は、その日になるまでトップにも `season.html` にも出ない。`until`（掲載の最終日）を付けた特集は、その日を過ぎると出なくなる。今月が `months` に入る特集が複数あるときは、トップに全部並べる（`season.html` では先頭の特集を開く）。公開前の見た目は `season.html?date=2027-01-01` のように日付を付けて開くと確かめられる（トップページも `?date=` で同じように確かめられる）。
+- `season.html` の OGP（`og:title`・`og:description`）は、特集の入れ替えに左右されない文言にしてある。
 
 ## SNS での表示（OGP）
 
 各ページの `<head>` に、説明文（description）と OGP・X（Twitter）カードのメタタグを入れている。共有画像は `ogp.png`（1200×630px）。
 
-- SNS のクローラーは JavaScript を動かさないので、タイトル・説明文は HTML に直接書いている。シーズン特集の内容を入れ替えたら、`season.html` の `og:title`・`og:description` も合わせて書き換える。
+- SNS のクローラーは JavaScript を動かさないので、タイトル・説明文は HTML に直接書いている。シーズン特集の `season.html` は、特集に左右されない共有文言にしてある。
 - 変更後に Facebook で古い表示が残るときは、シェアデバッガー（https://developers.facebook.com/tools/debug/）で URL を入れて「もう一度スクレイピング」を押す。
 
 ## Google 検索
