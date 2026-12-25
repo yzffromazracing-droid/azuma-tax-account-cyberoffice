@@ -242,7 +242,7 @@ fetch('data/kaisei.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : nul
   if (!d) return;
   const lead = document.getElementById('kLead');
   lead.textContent = `${d.year}税制改正の内容を、税目ごとに、改正前と改正後、適用時期の一覧でまとめています。` +
-    (d.status === '速報' ? '財務省への掲載前のため、自由民主党の公表した大綱をもとにした速報です。' : '');
+    (d.status === '速報' ? '財務省への掲載前のため、自由民主党の公表した大綱をもとにした速報です。' : d.source && d.source.org ? `出典は${d.source.org}の「${d.source.name}」です。` : '');
 }).catch(() => {});
 </script>
 <script>

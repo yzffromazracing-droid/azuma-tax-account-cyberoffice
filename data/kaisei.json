@@ -1,14 +1,15 @@
 {
   "year": "令和9年度",
-  "status": "速報",
+  "status": "閣議決定",
   "source": {
-    "name": "令和9年度税制改正大綱（自由民主党・日本維新の会）",
-    "date": "2026-12-18",
-    "page": "https://www.jimin.jp/news/policy/214884.html",
-    "pdf": "https://storage.jimin.jp/pdf/news/policy/214884_1.pdf"
+    "name": "令和9年度税制改正の大綱（閣議決定）",
+    "org": "財務省",
+    "date": "2026-12-25",
+    "page": "https://www.mof.go.jp/tax_policy/tax_reform/outline/fy2027/index.html",
+    "pdf": "https://www.mof.go.jp/tax_policy/tax_reform/outline/fy2027/20261225taikou.pdf",
+    "summary": "https://www.mof.go.jp/tax_policy/tax_reform/outline/fy2027/09taikou_gaiyou.pdf"
   },
-  "mof": "https://www.mof.go.jp/tax_policy/tax_reform/outline/fy2027/index.html",
-  "checked": "2026-12-20",
+  "checked": "2026-12-25",
   "items": [
     {
       "tax": "income",
@@ -298,5 +299,9 @@
       "summary": "電気自動車等の利用段階での負担を適正にするため、自動車重量税に加算する特例を設けます。",
       "when": "令和10年5月1日以後の車検証の交付等"
     }
-  ]
+  ],
+  "previous": {
+    "name": "令和9年度税制改正大綱（自由民主党・日本維新の会）",
+    "date": "2026-12-18"
+  }
 }

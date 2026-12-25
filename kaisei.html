@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="令和9年度税制改正解説｜AZUMA Tax Accountant Office">
 <meta name="twitter:description" content="令和9年度税制改正の主な内容を、所得税・法人税・消費税・相続税・贈与税・地方税などの税目ごとに、改正前と改正後、適用時期の一覧でまとめています。">
 <meta name="twitter:image" content="https://yzffromazracing-droid.github.io/azuma-tax-account-cyberoffice/ogp.png">
-<meta name="claude:search" content="令和9年度税制改正を、所得税・法人税・消費税・相続税・贈与税・その他の税目ごとにまとめた解説ページ。財務省に大綱が載る前の速報で、自民党の大綱を出典に、改正前と改正後、適用時期を一覧にしている。紺と金の配色に明朝体の見出し。">
+<meta name="claude:search" content="令和9年度税制改正を、所得税・法人税・消費税・相続税・贈与税・その他の税目ごとにまとめた解説ページ。財務省の令和9年度税制改正の大綱（令和8年12月25日閣議決定）を出典に、改正前と改正後、適用時期を一覧にしている。紺と金の配色に明朝体の見出し。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
@@ -143,8 +143,9 @@
         <p>${esc(day(d.checked))}の時点で、財務省のホームページにはまだ大綱が掲載されていないため、自由民主党の公表資料を出典にしています。今後の閣議決定や法律の改正で、内容が変わることがあります。財務省に掲載されたら、そちらに合わせて見直します。</p>
         <p><a href="${esc(s.page)}" target="_blank" rel="noopener">自由民主党の発表ページ</a>　<a href="${esc(s.pdf)}" target="_blank" rel="noopener">大綱（PDF）</a>　<a href="${esc(d.mof)}" target="_blank" rel="noopener">財務省 ${esc(d.year)}税制改正のページ</a></p>`;
     } else {
-      f.innerHTML = `<b>${esc(s.name)}（${esc(reiwa(s.date))}）をもとにまとめています。</b>
-        <p><a href="${esc(s.page)}" target="_blank" rel="noopener">出典のページ</a>${s.pdf ? `　<a href="${esc(s.pdf)}" target="_blank" rel="noopener">資料（PDF）</a>` : ''}</p>`;
+      f.innerHTML = `<b>${esc(s.org || '')}「${esc(s.name)}」（${esc(reiwa(s.date))}）をもとにまとめています。</b>
+        <p>${d.previous ? `${esc(reiwa(d.previous.date))}の${esc(d.previous.name)}をもとにした速報から差し替えました。` : ''}これから国会で審議される法律の改正で、内容が変わることがあります。</p>
+        <p><a href="${esc(s.page)}" target="_blank" rel="noopener">${esc(s.org || '出典')}の${esc(d.year)}税制改正のページ</a>${s.pdf ? `　<a href="${esc(s.pdf)}" target="_blank" rel="noopener">大綱（PDF）</a>` : ''}${s.summary ? `　<a href="${esc(s.summary)}" target="_blank" rel="noopener">大綱の概要（PDF）</a>` : ''}</p>`;
     }
     f.hidden = false;
     document.getElementById('ksrc').innerHTML = `ここに載せているのは主な項目で、全ての改正を網羅するものではありません。正確な内容は<a href="${esc(s.pdf || s.page)}" target="_blank" rel="noopener">大綱の本文</a>でご確認ください。`;
