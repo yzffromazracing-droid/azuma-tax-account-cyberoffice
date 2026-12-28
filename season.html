@@ -67,8 +67,11 @@
   <div class="in">
     <a class="logo" href="./"><b>AZUMA</b><span>Tax Accountant Office</span></a>
     <nav aria-label="サイト内">
-      <a href="./#tools">税の辞書</a>
       <a href="./#season">特集</a>
+      <a href="./#tools">税の辞書</a>
+      <a href="./#tips">豆知識</a>
+      <a href="kaisei.html">税制改正</a>
+      <a href="./#works">発信</a>
       <a href="./#contact">ご意見</a>
     </nav>
   </div>
@@ -121,7 +124,7 @@
     const others = list.filter(x => x !== f);
     body.innerHTML = `<ul class="toc" aria-label="目次">${f.sections.map((s, i) => `<li><a href="#s${i + 1}" data-jump>${esc(s.h.replace(/^今年の主な変更点[①-⑨]　/, ''))}</a></li>`).join('')}</ul>
       ${secs}
-      <section class="ssec slinks"><h2>くわしく確かめる</h2><ul>${(f.links || []).map(l => `<li><a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a></li>`).join('')}</ul></section>
+      <section class="ssec slinks"><h2>くわしく確かめる</h2><ul>${(f.links || []).map(l => `<li><a href="${esc(l.u)}"${/^https?:/.test(l.u) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.t)}</a></li>`).join('')}</ul></section>
       <p class="ssrc">出典：${esc(f.source)}。ここに載せているのは主な内容です。個別の判断は国税庁の資料でご確認ください。</p>
       ${others.length ? `<div class="others"><h2>ほかの特集</h2><ul>${others.map(o => `<li><a href="season.html#${esc(o.id)}">${esc(o.label)}：${esc(o.title)}</a></li>`).join('')}</ul></div>` : ''}`;
   };

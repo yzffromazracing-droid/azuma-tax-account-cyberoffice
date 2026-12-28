@@ -56,7 +56,7 @@ window.TIPS = (() => {
   <h3>${esc(p.title)}</h3>
   <div class="body${fold ? ' fold' : ''}">${linkify(p.body)}</div>
   ${fold ? '<button class="more" type="button" aria-expanded="false">続きを読む</button>' : ''}
-  <p class="to-dict">詳しくは辞書でご確認ください。<a href="${t.url}" target="_blank" rel="noopener">${t.dict}を開く →</a></p>
+  <p class="to-dict">詳しくは辞書でご確認ください。<a href="dict.html?d=${esc(p.tax)}">${t.dict}を開く →</a></p>
   ${fb ? `<a class="fb" href="${fb}" target="_blank" rel="noopener">Facebookの投稿を見る</a>` : ''}
 </article>`;
   }

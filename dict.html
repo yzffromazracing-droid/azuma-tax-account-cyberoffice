@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>税の辞書</title>
+<meta name="description" content="所得税・法人税・消費税・相続税の区分辞書を、ホームページのメニューを表示したまま開けるページです。">
+<!-- SNS でリンクを共有したときの表示（OGP・Xカード） -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="税の辞書｜AZUMA Tax Accountant Office">
+<meta property="og:description" content="所得税・法人税・消費税・相続税の区分辞書を、税目ごとに無料で公開しています。">
+<meta property="og:url" content="https://yzffromazracing-droid.github.io/azuma-tax-account-cyberoffice/dict.html">
+<meta property="og:image" content="https://yzffromazracing-droid.github.io/azuma-tax-account-cyberoffice/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AZUMA Tax Accountant Office　数字に、誠実に。">
+<meta property="og:site_name" content="AZUMA Tax Accountant Office">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="税の辞書｜AZUMA Tax Accountant Office">
+<meta name="twitter:description" content="所得税・法人税・消費税・相続税の区分辞書を、税目ごとに無料で公開しています。">
+<meta name="twitter:image" content="https://yzffromazracing-droid.github.io/azuma-tax-account-cyberoffice/ogp.png">
+<meta name="claude:search" content="ホームページの上のメニューを残したまま、4つの税の区分辞書を下の枠の中に表示するページ。税目のボタンで辞書を切り替えられ、別のタブで開くリンクもある。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+html,body{height:100%}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{position:static}
+.dbar{flex:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px max(5vw,16px);background:var(--card);border-bottom:1px solid var(--line)}
+.dbar .dname{font-family:"Shippori Mincho",serif;font-weight:700;color:var(--ink);margin-right:6px}
+.dbar a.dk{font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;background:var(--paper)}
+.dbar a.dk[aria-current="page"]{background:var(--navy);border-color:var(--navy);color:var(--paper)}
+.dbar .ext{margin-left:auto;font-size:13px;color:var(--acc)}
+.dframe{flex:1;min-height:0;width:100%;border:0;display:block;background:#fff}
+@media(max-width:640px){.dbar{gap:6px;padding:6px 12px}.dbar .dname{display:none}.dbar a.dk{padding:5px 10px;font-size:13px}.dbar .ext{font-size:12px}}
+</style>
+<!-- アクセス解析（GoatCounter。Cookie を使わず、個人を特定しない） -->
+<script data-goatcounter="https://azuma-tax-office.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="in">
+    <a class="logo" href="./"><b>AZUMA</b><span>Tax Accountant Office</span></a>
+    <nav aria-label="サイト内">
+      <a href="./#season">特集</a>
+      <a href="./#tools">税の辞書</a>
+      <a href="./#tips">豆知識</a>
+      <a href="kaisei.html">税制改正</a>
+      <a href="./#works">発信</a>
+      <a href="./#contact">ご意見</a>
+    </nav>
+  </div>
+</header>
+
+<div class="dbar" id="dbar">
+  <span class="dname">税の辞書</span>
+</div>
+<iframe class="dframe" id="dframe" title="税の辞書"></iframe>
+
+<script src="tips.js"></script>
+<script>
+{
+  // 辞書（別のサイト）を、ホームページのメニューの下の枠の中に表示する。dict.html?d=income のように開く
+  const T = window.TIPS, ORDER = ['income', 'corporate', 'consumption', 'inheritance'];
+  const q = new URLSearchParams(location.search).get('d');
+  const key = ORDER.includes(q) ? q : 'income', d = T.TAXES[key];
+  const bar = document.getElementById('dbar'), fr = document.getElementById('dframe');
+  bar.insertAdjacentHTML('beforeend', ORDER.map(k =>
+    `<a class="dk" href="dict.html?d=${k}"${k === key ? ' aria-current="page"' : ''}>${T.esc(T.TAXES[k].name)}</a>`).join('') +
+    `<a class="ext" href="${T.esc(d.url)}" target="_blank" rel="noopener">別のタブで開く ↗</a>`);
+  document.title = `${d.dict}｜AZUMA Tax Accountant Office`;
+  fr.title = d.dict;
+  // dict.html?d=income#xxx のハッシュは辞書に渡す
+  fr.src = d.url + location.hash;
+  // 辞書の中で別のページに移ったら、「別のタブで開く」のリンク先もそのページにする（同じサイト内なので読める）
+  fr.addEventListener('load', () => {
+    try { const u = fr.contentWindow.location.href; if (u && u !== 'about:blank') bar.querySelector('.ext').href = u; } catch {}
+  });
+}
+</script>
+</body>
+</html>
