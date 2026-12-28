@@ -37,6 +37,8 @@
 .years{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 4px}
 .years button{font:inherit;font-family:"Shippori Mincho",serif;font-size:18px;font-weight:700;padding:10px 22px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .years button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--paper)}
+:root[data-theme=dark] .years button[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .years button[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:var(--navy)}}
 .kitems{display:grid;gap:18px;margin-top:22px}
 .kitem{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
 .kitem h3{font-family:"Shippori Mincho",serif;font-size:20px;margin:8px 0 6px;color:var(--ink)}

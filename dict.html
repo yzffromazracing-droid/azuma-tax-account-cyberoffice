@@ -31,8 +31,11 @@ body{display:flex;flex-direction:column;overflow:hidden}
 header{position:static}
 .dbar{flex:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px max(5vw,16px);background:var(--card);border-bottom:1px solid var(--line)}
 .dbar .dname{font-family:"Shippori Mincho",serif;font-weight:700;color:var(--ink);margin-right:6px}
-.dbar a.dk{font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;background:var(--paper)}
+.dbar a.dk{font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;background:var(--bg)}
+.dbar a.dk:hover{border-color:var(--gold)}
 .dbar a.dk[aria-current="page"]{background:var(--navy);border-color:var(--navy);color:var(--paper)}
+:root[data-theme=dark] .dbar a.dk[aria-current="page"]{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dbar a.dk[aria-current="page"]{background:var(--gold);border-color:var(--gold);color:var(--navy)}}
 .dbar .ext{margin-left:auto;font-size:13px;color:var(--acc)}
 .dframe{flex:1;min-height:0;width:100%;border:0;display:block;background:#fff}
 @media(max-width:640px){.dbar{gap:6px;padding:6px 12px}.dbar .dname{display:none}.dbar a.dk{padding:5px 10px;font-size:13px}.dbar .ext{font-size:12px}}
