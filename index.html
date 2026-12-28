@@ -192,22 +192,13 @@
     <div>
       <h2>ご意見をお寄せください</h2>
       <p class="lead">辞書の誤りや、載せてほしい内容があればお知らせください。</p>
-      <form id="form">
-        <label>お名前<input id="f-name" name="name" required autocomplete="name"></label>
-        <label>メールアドレス<input id="f-mail" name="email" type="email" required autocomplete="email"></label>
-        <label>内容の種類
-          <select id="f-kind" name="kind">
-            <option>辞書の誤り</option><option>載せてほしい内容</option><option>その他</option>
-          </select>
-        </label>
-        <label>内容<textarea id="f-body" name="body" required></textarea></label>
-        <button type="submit">内容を確認する</button>
-      </form>
-      <div class="msg" id="msg" hidden>
-        <p>送信の仕組みはまだつないでいません。下の文面をコピーしてお送りください。</p>
-        <pre id="out"></pre>
-        <button class="copy" id="copy" type="button">文面をコピー</button>
-      </div>
+      <ul class="fnote">
+        <li>ご意見は、Googleフォームで受け付けています（別のタブで開きます）。</li>
+        <li>所属税理士のため、個別の税務相談や業務のご依頼にはお答えできません。</li>
+        <li>ご自身の所得や財産などの具体的な内容は書かないでください。</li>
+        <li>返信をご希望の方だけ、メールアドレスをご記入ください。</li>
+      </ul>
+      <div class="btns"><a class="btn p" href="https://forms.gle/E8Ts4VMTUhNcqiaM8" target="_blank" rel="noopener">ご意見フォームを開く ↗</a></div>
     </div>
   </div>
 </section>
@@ -267,18 +258,6 @@ fetch('data/kaisei.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : nul
   ];
   document.getElementById('dict').innerHTML = dict.map(d =>
     `<a href="dict.html?d=${d.d}"><span class="k">${d.k}</span><h3>${d.t}</h3><p>${d.p}</p><span class="go">辞書を開く →</span></a>`).join('');
-
-  const f = document.getElementById('form'), msg = document.getElementById('msg'), out = document.getElementById('out');
-  f.addEventListener('submit', e => {
-    e.preventDefault();
-    const v = id => document.getElementById(id).value;
-    out.textContent = `【ご意見】\nお名前：${v('f-name')}\nメール：${v('f-mail')}\n種類：${v('f-kind')}\n\n${v('f-body')}`;
-    msg.hidden = false;
-  });
-  document.getElementById('copy').addEventListener('click', async e => {
-    try { await navigator.clipboard.writeText(out.textContent); e.target.textContent = 'コピーしました'; }
-    catch { e.target.textContent = 'コピーできませんでした。文面を選んでコピーしてください'; }
-  });
 
   // 税の豆知識の欄
   const T = window.TIPS, tabs = document.getElementById('tipTabs'), box = document.getElementById('tipBox'), all = document.getElementById('tipAll');
